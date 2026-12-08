@@ -149,7 +149,7 @@ const itemListSchema = {
                 <dl class="mb-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                   <div>
                     <dt class="text-slate-500 uppercase tracking-wider">Minimum contract</dt>
-                    <dd class="font-semibold text-slate-900">{a.minimum_contract_months === null ? 'Not published' : a.minimum_contract_months === 0 ? 'None' : `${a.minimum_contract_months} month${a.minimum_contract_months === 1 ? '' : 's'}`}</dd>
+                    <dd class="font-semibold text-slate-900">{a.minimum_contract_months === null ? 'Not published' : a.minimum_contract_months === 0 ? 'None' : `${a.minimum_contract_months} month${a.minimum_contract_months === 1 ? '' : 's'}${a.minimum_contract_note ? ` (${a.minimum_contract_note})` : ''}`}</dd>
                   </div>
                   <div>
                     <dt class="text-slate-500 uppercase tracking-wider">Pricing model</dt>

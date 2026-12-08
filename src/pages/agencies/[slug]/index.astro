@@ -31,12 +31,13 @@ const affiliateDisclosure = agency.affiliate_url.startsWith('http')
   : `The link to ${agency.name} on this page goes to its own site and is not an affiliate link.`;
 
 const minTerm = agency.minimum_contract_months;
-const minTermHeader = minTerm === null ? 'Minimum term not published' : minTerm === 0 ? 'No minimum term' : `${minTerm}-month minimum`;
+const minTermNote = agency.minimum_contract_note ? ` (${agency.minimum_contract_note})` : '';
+const minTermHeader = minTerm === null ? 'Minimum term not published' : minTerm === 0 ? 'No minimum term' : `${minTerm}-month minimum${minTermNote}`;
 // "No minimum term." is left out where the price text already says month to month or no
 // contract (2026-11-03: it repeated "month to month on 30 days' notice").
 const retainerSaysNoTerm = /month[- ]to[- ]month|\bno (long-term )?contracts?\b/i.test(agency.typical_retainer_usd);
-const minTermVerdict = minTerm === null ? 'No minimum term is published.' : minTerm === 0 ? (retainerSaysNoTerm ? '' : 'No minimum term.') : `Minimum: ${minTerm}-month commitment.`;
-const minTermCell = minTerm === null ? 'Not published' : minTerm === 0 ? 'None' : `${minTerm} month${minTerm === 1 ? '' : 's'}`;
+const minTermVerdict = minTerm === null ? 'No minimum term is published.' : minTerm === 0 ? (retainerSaysNoTerm ? '' : 'No minimum term.') : `Minimum: ${minTerm}-month commitment${minTermNote}.`;
+const minTermCell = minTerm === null ? 'Not published' : minTerm === 0 ? 'None' : `${minTerm} month${minTerm === 1 ? '' : 's'}${minTermNote}`;
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },

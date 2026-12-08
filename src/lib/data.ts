@@ -1599,6 +1599,8 @@ export interface MarketingAgency {
    *  no contract), null = no minimum term published. Month-to-month agencies stored 1
    *  until 2026-11-03, which pages printed as a "1-month minimum". */
   minimum_contract_months: number | null;
+  /** Optional scope of the minimum term, shown in brackets after it (e.g. monthly plans only). */
+  minimum_contract_note?: string;
   verticals_specialty: string[];
   geographic_coverage: string;
   founded: number | null;
