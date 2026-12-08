@@ -181,7 +181,7 @@ const pageDescription = `Starting prices for ${totalTools} field service and tra
 
       <h2>How we verify pricing</h2>
       <p>
-        Each tool's price carries the date it was last checked against the vendor's own website{verifiedRange ? ` (currently ${verifiedRange})` : ''}. When a vendor publishes no price, the tool is marked quote-only.{estimateNoteTools.length ? ` The pricing ${estimateNoteTools.length === 1 ? 'note' : 'notes'} for ${listJoin(estimateNoteTools.map((t) => t.name))} also ${estimateNoteTools.length === 1 ? 'quotes a third-party estimate, labelled as one' : 'quote third-party estimates, labelled as such'}; an estimate is not used as a tool's price.` : ''} See the <a href="/methodology/">methodology page</a> for how and how often prices are re-checked.
+        Each tool's price carries the date it was last checked against the vendor's own website{verifiedRange ? ` (currently ${verifiedRange})` : ''}. When a vendor publishes no price, the tool is marked quote-only.{estimateNoteTools.length ? ` The pricing ${estimateNoteTools.length === 1 ? 'note' : 'notes'} for ${listJoin(estimateNoteTools.map((t) => t.name))} also ${estimateNoteTools.length === 1 ? 'quotes a third-party estimate, labelled as one' : 'quote third-party estimates, labelled as such'}; an estimate is not used as a tool's price.` : ''} See the <a href="/methodology/">methodology page</a> for how and how often prices are re-checked, and <a href="/price-changes/2026/">price changes in 2026</a> for the vendor price changes those checks recorded this year.
       </p>
     </section>
 

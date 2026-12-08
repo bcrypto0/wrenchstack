@@ -3447,44 +3447,32 @@
         "cleaning"
       ],
       "pricing": {
-        "starting_at_usd": 6,
+        "starting_at_usd": null,
         "tiers": [
-          "Starter",
-          "Pro",
           "Autopilot",
+          "Max",
           "Enterprise"
         ],
         "tier_prices_usd": null,
-        "pricing_note": "Plans start at $6 per user/month billed annually; monthly billing is also available. Tiers: Starter, Pro, Autopilot and Enterprise (contact sales); Workyard publishes only the $6 starting rate. 14-day free trial, no credit card required. Verified against workyard.com/pricing 2026-09-10.",
-        "verified_date": "2026-09-10",
-        "pricing_model": "per_user",
-        "free_trial_days": 14,
+        "pricing_note": "Custom quote: the Autopilot, Max and Enterprise plans each show a 'Get my price' button with no published figure, and Workyard gives the exact price on a 30-minute call. The free trial needs no credit card; its length is not stated. The $6 per user starting rate published earlier is no longer on the page. Verified against workyard.com/pricing 2026-12-08.",
+        "verified_date": "2026-12-08",
+        "pricing_model": "quote_only",
         "tier_details": [
-          {
-            "name": "Starter",
-            "price_annual_billed": null,
-            "price_monthly_billed": null,
-            "price_basis": "per_user",
-            "included_users": null,
-            "extra_user_price": null,
-            "extra_user_unit": null,
-            "max_users": null
-          },
-          {
-            "name": "Pro",
-            "price_annual_billed": null,
-            "price_monthly_billed": null,
-            "price_basis": "per_user",
-            "included_users": null,
-            "extra_user_price": null,
-            "extra_user_unit": null,
-            "max_users": null
-          },
           {
             "name": "Autopilot",
             "price_annual_billed": null,
             "price_monthly_billed": null,
-            "price_basis": "per_user",
+            "price_basis": "not_published",
+            "included_users": null,
+            "extra_user_price": null,
+            "extra_user_unit": null,
+            "max_users": null
+          },
+          {
+            "name": "Max",
+            "price_annual_billed": null,
+            "price_monthly_billed": null,
+            "price_basis": "not_published",
             "included_users": null,
             "extra_user_price": null,
             "extra_user_unit": null,
@@ -3502,7 +3490,7 @@
           }
         ],
         "depth_source_url": "https://www.workyard.com/pricing",
-        "depth_read_date": "2026-10-08"
+        "depth_read_date": "2026-12-08"
       },
       "key_features": [
         "gps_tracking",
@@ -3527,7 +3515,7 @@
       ],
       "best_for": "Construction and trades contractors that want GPS-based labor tracking and job costing to feed payroll, alongside their FSM",
       "best_team_size": "5-200",
-      "weaknesses": "A workforce, time-tracking and scheduling tool, not a full FSM (no invoicing or CRM, so pair it with one); automatic clock-ins need review before payroll; automated ERP sync and automatic clock-in start on the Autopilot plan",
+      "weaknesses": "A workforce, time-tracking and scheduling tool, not a full FSM (no invoicing or CRM, so pair it with one); automatic clock-ins need review before payroll; no published prices",
       "headquartered": "San Francisco, California and Sydney, Australia (offices)",
       "vertical_fit": {
         "hvac": 7,
@@ -3538,23 +3526,23 @@
         "landscaping": 5,
         "cleaning": 7
       },
-      "long_description": "Workyard is a GPS-based workforce management platform for construction and skilled trades: the tool you add to track field labor by job before payroll runs. Workyard says it has offices in Sydney and San Francisco. Its about page says the founders launched a staffing business for contractors in 2017, where they learned how hard it was to track time for workers in the field. It focuses on time tracking with GPS and geofenced clock-ins, crew scheduling, and job costing.\n\nFor a trades business, Workyard records which employee was on which job and for how long, so labor can be costed to the right job before payroll runs. GPS-tracked hours, coded by job and cost code at clock-in, go to payroll and accounting. Workyard's pricing page lists one-click payroll export to QuickBooks Online, QuickBooks Desktop, ADP and Gusto on every plan. Pro adds project and cost code sync with your accounting system, Autopilot adds automatic ERP sync (Workyard names Sage, NetSuite, ComputerEase and Foundation) and a developer API, and Enterprise adds custom integrations. Workyard's integrations page also lists Paychex, Rippling, Sage 300 CRE, Sage Intacct and Spectrum ERP, and its help center has a guide to integrating with Procore.\n\nThe key thing to understand is scope: Workyard is time tracking and scheduling, not a full FSM. It doesn't do invoicing, CRM or customer-facing workflows the way Jobber or ServiceTitan do. Pricing is per user, with plans starting at $6 per user per month billed annually (Workyard publishes only that starting rate), and there is a 14-day free trial.",
+      "long_description": "Workyard is a GPS-based workforce management platform for construction and skilled trades: the tool you add to track field labor by job before payroll runs. Workyard says it has offices in Sydney and San Francisco. Its about page says the founders launched a staffing business for contractors in 2017, where they learned how hard it was to track time for workers in the field. It focuses on time tracking with GPS and geofenced clock-ins, crew scheduling, and job costing.\n\nFor a trades business, Workyard records which employee was on which job and for how long, so labor can be costed to the right job before payroll runs. GPS-tracked hours, coded by job and cost code at clock-in, go to payroll and accounting. Workyard's pricing page lists payroll and accounting integrations in its Autopilot plan, which every plan includes; Max adds daily reporting, safety forms and workflows, time card sign-offs, scheduling and a full-access API, and Enterprise adds custom integrations. Workyard's integrations page lists QuickBooks Online, QuickBooks Desktop, ADP, Gusto, Paychex, Rippling, Sage 300 CRE, Sage Intacct and Spectrum ERP, and its help center has a guide to integrating with Procore.\n\nThe key thing to understand is scope: Workyard is time tracking and scheduling, not a full FSM. It doesn't do invoicing, CRM or customer-facing workflows the way Jobber or ServiceTitan do. Workyard publishes no prices: each of its three plans (Autopilot, Max and Enterprise) is priced on a 30-minute call, and there is a free trial that needs no credit card.",
       "pros_detail": [
         {
           "title": "GPS-verified labor tracking",
-          "explanation": "GPS tracking gives a breakdown of the sites each worker visited, and from the Pro plan, clock-ins can be restricted to job-site geofences."
+          "explanation": "GPS tracking gives a breakdown of the sites each worker visited, and clock-ins can be tied to job-site geofences."
         },
         {
           "title": "Job costing by cost code",
-          "explanation": "Crews pick a cost code at clock-in, and from the Pro plan labor costs calculate automatically with reporting by project and cost code, so you see labor cost per job before payroll runs."
+          "explanation": "Crews pick a cost code at clock-in, and labor costs are reported by project and cost code, so you see labor cost per job before payroll runs."
         },
         {
           "title": "Payroll and accounting exports",
-          "explanation": "Workyard's pricing page lists one-click export of time to QuickBooks Online, QuickBooks Desktop, ADP, Gusto and other payroll systems on every plan, so payroll doesn't need re-keying."
+          "explanation": "Workyard's pricing page puts payroll and accounting integrations in every plan, and its integrations page lists QuickBooks Online, QuickBooks Desktop, ADP, Gusto and other payroll systems, so payroll doesn't need re-keying."
         },
         {
-          "title": "Construction ERP sync from Autopilot",
-          "explanation": "The Autopilot plan adds automated sync with ERP systems (Workyard names Sage, NetSuite, ComputerEase and Foundation) and a developer API, and Enterprise adds custom integrations. Workyard's integrations page also lists Sage 300 CRE, Sage Intacct, Spectrum ERP, Rippling and Paychex, and its help center has a Procore integration guide."
+          "title": "Construction ERP and API options",
+          "explanation": "The Max plan adds a full-access API and Enterprise adds custom integrations. Workyard's integrations page lists Sage 300 CRE, Sage Intacct, Spectrum ERP, Rippling and Paychex, and its help center has a Procore integration guide."
         },
         {
           "title": "Built for construction and trades crews",
@@ -3568,22 +3556,22 @@
         },
         {
           "title": "Review automatic clock-ins before payroll",
-          "explanation": "Automatic clock-in (Autopilot plan) starts a time card when a phone is detected entering a project geofence. Workyard's help center says the app keeps the worker clocked in only if they stay inside the geofence for over 5 minutes, and otherwise the time card might be deleted on its own. A worker who entered a geofence without working can delete the time card. Draw geofences carefully at setup and review time cards before payroll."
+          "explanation": "Automatic clock-in starts a time card when a phone is detected entering a project geofence. Workyard's help center says the app keeps the worker clocked in only if they stay inside the geofence for over 5 minutes, and otherwise the time card might be deleted on its own. A worker who entered a geofence without working can delete the time card. Draw geofences carefully at setup and review time cards before payroll."
         },
         {
-          "title": "Per-user pricing adds up",
-          "explanation": "Plans start at $6/user/month (billed annually) and Workyard publishes only that starting rate, so cost scales with crew size and sits on top of whatever FSM you also pay for; confirm your plan's per-user rate before committing (only Enterprise is marked contact-sales) and model the combined stack cost."
+          "title": "No published prices",
+          "explanation": "Workyard publishes no prices: each plan shows a 'Get my price' button and the exact price comes on a 30-minute call. The cost sits on top of whatever FSM you also pay for, so get the quote for your crew size and model the combined stack cost before committing."
         },
         {
           "title": "Not a project-management platform",
-          "explanation": "Workyard's plans cover time tracking, scheduling, task management and job costing, with Smart Forms as an add-on. Its pricing page lists no RFIs, submittals, drawings or budgets, so use a project-management platform such as Procore for those."
+          "explanation": "Workyard's plans cover time tracking, scheduling, daily reporting, forms and job costing. Its pricing page lists no RFIs, submittals, drawings or budgets, so use a project-management platform such as Procore for those."
         },
         {
           "title": "Adds another tool to the stack",
           "explanation": "Because it's a focused layer, Workyard means another login and another vendor alongside your FSM and accounting. It adds a layer rather than consolidating tools."
         }
       ],
-      "implementation_notes": "Workyard deploys as a focused layer: set up your jobs and cost codes, draw geofences around job sites, add crew members, and connect your payroll or accounting system (QuickBooks, ADP, Gusto and others on any plan; automated ERP sync from the Autopilot plan). The main adoption work is getting crews comfortable with the mobile app and clock-in flow and tuning geofences so automatic clock-ins are accurate. Because Workyard complements rather than replaces your FSM, decide up front how job and labor data will flow between Workyard, your FSM and your payroll system.",
+      "implementation_notes": "Workyard deploys as a focused layer: set up your jobs and cost codes, draw geofences around job sites, add crew members, and connect your payroll or accounting system (payroll and accounting integrations are in every plan; Workyard's integrations page lists QuickBooks, ADP, Gusto and others). The main adoption work is getting crews comfortable with the mobile app and clock-in flow and tuning geofences so automatic clock-ins are accurate. Because Workyard complements rather than replaces your FSM, decide up front how job and labor data will flow between Workyard, your FSM and your payroll system.",
       "tool_faqs": [
         {
           "q": "Is Workyard a full field-service platform?",
@@ -3591,15 +3579,15 @@
         },
         {
           "q": "How much does Workyard cost?",
-          "a": "Plans start at $6 per user per month billed annually, with monthly billing also available; Workyard publishes only that starting rate across its Starter, Pro, Autopilot and Enterprise tiers. There's a 14-day free trial with no credit card required. Since it's on top of your FSM, factor the combined cost when deciding."
+          "a": "Workyard publishes no prices. Its pricing page lists three plans (Autopilot, Max and Enterprise), each with a 'Get my price' button, and says the exact price is given on a 30-minute call. There is a free trial that needs no credit card. Since it sits on top of your FSM, factor in the combined cost when deciding."
         },
         {
           "q": "How is Workyard's time tracking different from my FSM's?",
-          "a": "Workyard describes itself as workforce management software built for the field. Crews pick a cost code at clock-in, GPS records the sites they visit, geofence clock-in rules start on the Pro plan and automatic clock-in on Autopilot, and time exports to payroll systems such as QuickBooks, ADP and Gusto. Compare that with the time tracking your FSM already includes before adding another tool."
+          "a": "Workyard describes itself as workforce management software built for the field. Crews pick a cost code at clock-in, GPS records the sites they visit, clock-ins can be tied to job-site geofences, and time exports to payroll systems such as QuickBooks, ADP and Gusto. Compare that with the time tracking your FSM already includes before adding another tool."
         },
         {
           "q": "How do automatic clock-ins work?",
-          "a": "On the Autopilot plan, Workyard clocks a worker in when the phone is detected entering a project geofence. Its help center says the app keeps the worker clocked in only if they stay inside the geofence for over 5 minutes, and otherwise the time card might be deleted on its own. A worker who entered a geofence without working can delete the time card. Draw geofences carefully and review time cards before payroll."
+          "a": "Workyard clocks a worker in when the phone is detected entering a project geofence. Its help center says the app keeps the worker clocked in only if they stay inside the geofence for over 5 minutes, and otherwise the time card might be deleted on its own. A worker who entered a geofence without working can delete the time card. Draw geofences carefully and review time cards before payroll."
         },
         {
           "q": "Who should use Workyard?",
