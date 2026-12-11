@@ -1,0 +1,139 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { getTool } from '../../../lib/data';
+
+// AI call answering built into trades software. Every entry was read on the vendor's own
+// pages on 2026-12-11 (pricing page, plus the AI phone feature page where the pricing page
+// did not describe the feature). Jobber and Workiz also describe AI phone features but their
+// sites could not be read that day, so they are left out until they can be. BuildOps (OpsAI)
+// and MoveitPro (AI Call Intelligence) were read and left out: neither page describes the
+// software answering a customer's call.
+const lastUpdated = 'December 11, 2026';
+const readDate = '11 December 2026';
+
+type Group = 'included' | 'addon' | 'quote';
+interface Entry { slug: string; group: Group; trade: string; does: string; cost: string }
+
+const entries: Entry[] = [
+  { slug: 'nexfield', group: 'included', trade: 'Home service trades',
+    does: 'An AI phone assistant answers your calls, on an AI phone number at $5 a month.',
+    cost: 'Small Business $145 a month with 200 AI minutes, Pro $295 a month with 500; extra AI minutes $0.60 each. The free trial is 7 days with 30 AI minutes.' },
+  { slug: 'fasite', group: 'included', trade: 'Small trade businesses',
+    does: 'An AI receptionist answers calls 24/7 on a new local number that Fasite sets up; Fasite says your existing number cannot move over. Each call becomes a lead with a summary, and the pricing page says the receptionist does not quote prices.',
+    cost: 'One plan at $199 a month, or $165.83 a month billed yearly ($1,990 a year), with 500 minutes a month.' },
+  { slug: 'moversdesk', group: 'included', trade: 'Moving companies',
+    does: 'An AI receptionist answers calls. When the monthly cap on extra minutes is reached, the AI stops answering and calls ring your phone as usual.',
+    cost: 'Starter $99 a month with 100 call minutes, Growth $199 with 250 and Scale $549 with 500; extra office seats $69 a month on Starter and Growth. Extra minutes are $0.75 each, with a monthly cap that defaults to $50.' },
+  { slug: 'elromco', group: 'included', trade: 'Moving companies',
+    does: 'The AI Receptionist answers your phone, prices the move and creates the lead.',
+    cost: 'Listed as included on both MoveBoard plans: Professional $289 a month and Enterprise $399 a month.' },
+  { slug: 'trusso', group: 'addon', trade: 'General contractors and service trades',
+    does: 'The AI Receptionist answers when you cannot, and sends a push and text summary and a full transcript after every call. Trusso says it does not quote prices or change your schedule.',
+    cost: '$29 a month for 100 minutes or $49 a month for 200, on top of a Trusso plan. Recharge packs are $15 per 50 minutes and roll over.' },
+  { slug: 'joist', group: 'addon', trade: 'Contractors',
+    does: 'The AI Receptionist answers missed calls and captures new leads to follow up on later.',
+    cost: 'An add-on with plans starting at $49 a month, billed monthly, on top of a Joist plan.' },
+  { slug: 'skimmer', group: 'addon', trade: 'Pool service',
+    does: 'AI Phone is a 24/7 phone agent that answers inbound calls using your business data, captures new leads and recognises existing customers. Skimmer says it answers questions on pricing, scheduling and service area.',
+    cost: '$99 a month on any Skimmer plan.' },
+  { slug: 'roofr', group: 'addon', trade: 'Roofing',
+    does: 'The AI Receptionist, marked beta, answers calls, books visits and gives quotes.',
+    cost: '$99 a month, billed monthly.' },
+  { slug: 'markate', group: 'addon', trade: 'Cleaning and home services',
+    does: 'Kate, an AI receptionist, answers calls.',
+    cost: '$1 per call, with no setup fee.' },
+  { slug: 'servicetitan', group: 'quote', trade: 'Residential and commercial trades',
+    does: 'The AI Virtual Agent in Contact Center Pro handles overflow and after hours calls, books jobs based on your real capacity, and reschedules and confirms appointments by call and text.',
+    cost: 'No price on the pricing page; pricing is given on request.' },
+  { slug: 'solea', group: 'quote', trade: 'Pest control',
+    does: 'Solea says it answers the call and books the job.',
+    cost: 'No price on the pricing page; Solea sends pricing for the whole system on request.' },
+  { slug: 'smartmoving', group: 'quote', trade: 'Moving companies',
+    does: 'Smart Scout, an AI sales assistant, answers calls and captures leads.',
+    cost: 'No price on the pricing page; plans are shown in a demo.' },
+  { slug: 'supermove', group: 'quote', trade: 'Moving companies',
+    does: 'AI Voice Agents handle inbound and outbound calls and qualify leads.',
+    cost: 'No price on its AI voice agents page; Supermove offers a demo.' },
+];
+
+const groups: { key: Group; title: string; intro: string }[] = [
+  { key: 'included', title: 'AI call answering included in the plan', intro: 'The plan price covers the AI answering, up to a monthly allowance of minutes.' },
+  { key: 'addon', title: 'AI call answering as a priced add-on', intro: 'You pay for the software plan, then a published price for the AI answering on top.' },
+  { key: 'quote', title: 'No published price', intro: 'The vendor describes AI call answering but gives its price only on request or in a demo.' },
+];
+
+const rows = entries.map((e) => {
+  const tool = getTool(e.slug);
+  if (!tool) throw new Error(`research/ai-call-answering: unknown tool ${e.slug}`);
+  return { ...e, name: tool.name, url: `/tools/${e.slug}/` };
+});
+const count = (g: Group) => rows.filter((r) => r.group === g).length;
+const pricedCount = count('included') + count('addon');
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Research', url: '/research/' },
+  { name: 'AI call answering in trades software', url: '/research/ai-call-answering-in-trades-software/' },
+];
+---
+
+<Layout
+  title="AI Call Answering in Trades Software: What It Does and Costs | WrenchStack"
+  description={`What the AI receptionist or phone agent inside ${rows.length} trades software products does and what it costs, read on each vendor's own pages on ${readDate}.`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 prose prose-slate">
+    <div class="not-prose mb-8">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-orange-600">Research</p>
+      <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl m-0">AI call answering in trades software: what it does and what it costs</h1>
+      <p class="mt-3 text-sm text-slate-500">Last updated: {lastUpdated}</p>
+    </div>
+
+    <p>
+      Some field service and contractor software includes an AI receptionist or phone agent that picks up the calls
+      you miss on a job. This page covers {rows.length} products we list whose own pages describe one, and sets out what each
+      vendor says it does and how it is priced. Everything below was read on the vendor's own pages on {readDate}. Prices
+      are in US dollars as the vendor publishes them.
+    </p>
+
+    <div class="not-prose my-6 rounded-lg border-2 border-orange-200 bg-orange-50 p-5">
+      <p class="m-0 text-sm leading-relaxed text-orange-900">
+        <strong>Four things to check before you switch it on:</strong> (1) whether it answers on your existing number or a
+        new one (Fasite, for example, sets up a new local number); (2) whether it may quote prices to callers (Roofr and
+        Elromco say theirs gives quotes or prices the move, while Fasite and Trusso say theirs does not); (3) how it charges,
+        whether minutes in the plan, a monthly add-on or a fee per call, and what an extra minute costs; and (4) what
+        happens when the minutes run out (MoversDesk, for example, stops the AI and rings your phone). Of the {rows.length}
+        {' '}products, {pricedCount} publish the price of the AI answering.
+      </p>
+    </div>
+
+    {groups.map((g) => (
+      <section>
+        <h2>{g.title}</h2>
+        <p>{g.intro}</p>
+        <ul>
+          {rows.filter((r) => r.group === g.key).map((r) => (
+            <li>
+              <a href={r.url}><strong>{r.name}</strong></a> ({r.trade}). {r.does} <em>Cost:</em> {r.cost}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <h2>How this page was made</h2>
+    <ul>
+      <li>We started from the software in our directory whose listing mentions an AI receptionist, AI phone agent or AI call answering, and read each vendor's pricing page and AI phone page on {readDate}.</li>
+      <li>A product is listed only if its own page describes the software answering a customer's call. AI that summarises, records or scores calls handled by people is not counted.</li>
+      <li>Jobber and Workiz also describe AI phone features, but their sites could not be read on {readDate}, so they are left out until they can be.</li>
+      <li>What each AI does is the vendor's own description. We have not tested the calls ourselves.</li>
+    </ul>
+    <p>
+      Standalone AI receptionists that work alongside your existing software are listed under
+      {' '}<a href="/ai-tools/">AI tools for trades</a>. Current plan prices for every product are on its listing and on the
+      {' '}<a href="/pricing/">pricing pages by trade</a>, and <a href="/methodology/">the methodology page</a> explains how
+      prices are checked. If a vendor's page says something different from this page, email
+      {' '}<a href="mailto:hello@wrenchstack.com">hello@wrenchstack.com</a> with the URL.
+    </p>
+  </article>
+</Layout>

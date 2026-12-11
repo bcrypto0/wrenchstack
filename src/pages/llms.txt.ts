@@ -142,6 +142,7 @@ Key facts about the data: every US pricing figure carries a verified date, shown
     `- [Research hub](https://wrenchstack.com/research/): citable statistics computed from the directory data`,
     `- [Open data](https://wrenchstack.com/data/): the dataset files, their licence and how they are generated`,
     `- [Which HVAC software publishes its prices (14 November 2026)](https://wrenchstack.com/research/hvac-software-published-prices/): vendor by vendor, read from vendor pages, with the 6 login monthly cost where the page's own figures allow it.`,
+    `- [AI call answering in trades software (11 December 2026)](https://wrenchstack.com/research/ai-call-answering-in-trades-software/): what the AI receptionist inside 13 trades software products does and what it costs, read from vendor pages.`,
   ]) +
   section('Company', [
     `- [Methodology](https://wrenchstack.com/methodology/): the WrenchStack Fit Score, its weights, data sourcing and verification process`,
