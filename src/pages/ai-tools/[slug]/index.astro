@@ -19,18 +19,15 @@ const siblings = aiTools.filter((t) => t.slug !== tool.slug).slice(0, 6);
 // The quick verdict gives a short price line and the first drawback (2026-11-03): it
 // repeated the whole pricing summary and weaknesses, which the Pricing and Pros & cons
 // sections show in full, and InstaBid's ran past 250 words.
-// The figure is left out where the summary prices by location or on annual billing (More
-// Good Reviews' $49 is per location billed yearly; Rooftops AI's are shown billed yearly),
-// since the bare "/mo" figure would not say so.
+// A figure that is per location or on yearly billing says so (starting_price_terms: More
+// Good Reviews, Rooftops AI).
 const trialText = tool.free_trial_days && tool.free_trial_days > 0 ? `, ${tool.free_trial_days}-day free trial` : '';
-const priceQualified = /\b(billed yearly|yearly billing|billed annually|annual billing|per location)\b/i.test(tool.pricing_summary ?? '');
+const priceTerms = tool.starting_price_terms ? `, ${tool.starting_price_terms}` : '';
 const verdictPrice = tool.starting_price_usd === null
   ? 'no monthly price listed; see Pricing below.'
   : tool.starting_price_usd === 0
   ? 'free tier; paid plans are under Pricing below.'
-  : priceQualified
-  ? `published plans${trialText}; each plan's price and billing terms are under Pricing below.`
-  : `from $${tool.starting_price_usd}/mo${trialText}; plans and terms are under Pricing below.`;
+  : `from $${tool.starting_price_usd}/mo${priceTerms}${trialText}; plans and terms are under Pricing below.`;
 const weaknessParts = (tool.weaknesses ?? '')
   .split(/;\s*|\.\s+(?=[A-Z])/)
   .map((s) => s.trim().replace(/\.$/, ''))
@@ -176,7 +173,7 @@ const faqSchema = {
       <div class="rounded-lg border border-slate-200 bg-white p-5">
         <p class="font-semibold text-slate-900">{asSentence(tool.pricing_summary)}</p>
         {tool.starting_price_usd !== null && (
-          <p class="mt-2 text-sm text-slate-600">Starting at ${tool.starting_price_usd}/mo{tool.free_trial_days > 0 && ` · ${tool.free_trial_days}-day free trial`}</p>
+          <p class="mt-2 text-sm text-slate-600">Starting at ${tool.starting_price_usd}/mo{priceTerms}{tool.free_trial_days > 0 && ` · ${tool.free_trial_days}-day free trial`}</p>
         )}
         <p class="mt-3 text-sm text-slate-700"><strong class="text-slate-900">Affiliate disclosure:</strong> {affiliateDisclosure}</p>
       </div>

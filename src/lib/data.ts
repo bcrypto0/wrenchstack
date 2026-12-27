@@ -78,7 +78,15 @@ export interface ToolPricing {
    *  quote (Smart Service, 2026-10-08). Pages then say it "publishes a starting rate",
    *  not "publishes its prices"; see pricePublicationPhrase(). */
   starting_rate_only?: boolean | null;
+  /** Each tier's price a month on annual and on monthly billing (USD, null where the page
+   *  gives none), in the order of `tiers`. For a tool without tier_details whose billing
+   *  terms are known but whose user rules do not fit a crew cost (JobTread's extra users
+   *  are priced by band; Smart Service's per-user price falls with team size). Read by
+   *  entryTerms() and tierBillingNote(); it feeds no crew cost. Added 2026-12-27. */
+  tier_billing?: TierBilling[] | null;
 }
+
+export interface TierBilling { annual: number | null; monthly: number | null }
 
 /** What a plan's price is charged for, as the vendor's page states it.
  *  'not_published' (or null): the price cannot be priced per user or per account from the
@@ -1669,6 +1677,9 @@ export interface AiTool {
   ai_category: AiToolCategory;
   pricing_summary: string;
   starting_price_usd: number | null;
+  /** What the starting price is charged for or how it is billed, when it is not a plain
+   *  month-to-month price ("per location, billed yearly"). Shown after the figure. */
+  starting_price_terms?: string;
   free_trial_days: number | null;
   verticals_supported: string[];
   founded: number | null;
@@ -2173,8 +2184,8 @@ export function entryPriceLabel(t: Tool): string {
 // month-to-month prices without saying so: "ZenMaid's entry price is $146.83 a month
 // lower" put ZenMaid's $19 (it publishes no annual price) against Fasite's annual
 // $165.83. The term is read from the entry plan's tier_details row, so it is known only
-// where tier_details record it (Jobber's $29 is annual-billed by its pricing note, but
-// it has no tier_details, so no term is claimed for it).
+// where tier_details or tier_billing record it (Jobber's $29 is annual-billed by its
+// pricing note, but it has neither, so no term is claimed for it).
 
 /** The billing term the starting price is charged on, with the entry plan's price a month
  *  on each term (null where none is recorded). */
@@ -2183,14 +2194,20 @@ export function entryTerms(t: Tool): EntryTerms | null {
   const p = t.pricing.starting_at_usd;
   if (p === null || p === 0 || isQuoteOnly(t)) return null;
   if (t.pricing.pricing_model === 'annual_per_user') return { term: 'annual', annual: p, monthly: null };
-  if (!hasTierDetails(t)) return null;
+  const near = (v: number | null) => typeof v === 'number' && Math.abs(v - p) < 0.5;
+  if (!hasTierDetails(t)) {
+    const b = t.pricing.tier_billing?.[0];
+    if (!b) return null;
+    if (near(b.monthly)) return { term: 'monthly', monthly: p, annual: b.annual };
+    if (near(b.annual)) return { term: 'annual', annual: p, monthly: b.monthly };
+    return null;
+  }
   // Rows named like the entry tier; then rows named with the tool's name in front
   // (SingleOps: "SingleOps Essential (billed annually)" and "(billed monthly)"); then
   // the one row of a one-plan tool, whatever it is called (The Customer Factor).
   let rows = tierDetailsNamed(t, t.pricing.tiers[0]);
   if (!rows.length && t.pricing.tiers[0]) rows = tierDetailsNamed(t, `${t.name} ${t.pricing.tiers[0]}`);
   if (!rows.length && t.pricing.tiers.length === 1 && t.pricing.tier_details!.length === 1) rows = t.pricing.tier_details!;
-  const near = (v: number | null) => typeof v === 'number' && Math.abs(v - p) < 0.5;
   // The entry plan's price on the other term: on the matched row, else the one price
   // its rows record on that term.
   const priceOn = (key: 'price_annual_billed' | 'price_monthly_billed', row: TierDetail): number | null => {
@@ -2216,6 +2233,11 @@ export function tierBillingNote(t: Tool, i: number): string {
   const price = t.pricing.tier_prices_usd?.[i];
   if (typeof price !== 'number' || price <= 0 || t.pricing.pricing_model === 'annual_per_user') return '';
   const near = (v: number | null) => typeof v === 'number' && Math.abs(v - price) < 0.5;
+  const b = hasTierDetails(t) ? undefined : t.pricing.tier_billing?.[i];
+  if (b) {
+    if (near(b.monthly) || !near(b.annual)) return '';
+    return `Billed annually${b.monthly !== null ? ` ($${formatUsdAmount(b.monthly)} billed monthly)` : ''}`;
+  }
   let rows = tierDetailsNamed(t, t.pricing.tiers[i]);
   if (!rows.length && t.pricing.tiers[i]) rows = tierDetailsNamed(t, `${t.name} ${t.pricing.tiers[i]}`);
   if (!rows.length && t.pricing.tiers.length === 1 && hasTierDetails(t) && t.pricing.tier_details!.length === 1) rows = t.pricing.tier_details!;
@@ -2777,6 +2799,11 @@ function validateDepthFields(list: Tool[]): void {
           }
         });
       }
+    }
+    const tb: unknown = p.tier_billing;
+    if (tb !== undefined && tb !== null) {
+      if (!Array.isArray(tb) || tb.length !== p.tiers.length) problems.push(`${t.slug}: tier_billing does not have one row per tier`);
+      else if (tb.some((b) => !b || !numOrNull(b.annual) || !numOrNull(b.monthly))) problems.push(`${t.slug}: tier_billing has a price that is not a number or null`);
     }
     // 2026-10-08 final review: a seat minimum outside tier_details, and the starting-rate flag.
     if (p.seat_minimum !== null && p.seat_minimum !== undefined) {

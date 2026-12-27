@@ -1,6 +1,6 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
-import { asSentence,
+import { hasTierDetails, asSentence,
   tools,
   formatPrice,
   verticalToUrl,
@@ -401,7 +401,10 @@ function topTierPhrase(t: Tool): string {
   // Say which billing term a monthly figure is on when the tier's row records it
   // (2026-11-14: Projul's Pro, "$1199 a month for the company", is the annual-billing
   // rate; paid monthly it is $1,599).
-  const row = (t.pricing.tier_details ?? []).find((d) => d.name === t.pricing.tiers[n - 1]);
+  const billing = hasTierDetails(t) ? undefined : t.pricing.tier_billing?.[n - 1];
+  const row = billing
+    ? { price_annual_billed: billing.annual, price_monthly_billed: billing.monthly }
+    : (t.pricing.tier_details ?? []).find((d) => d.name === t.pricing.tiers[n - 1]);
   const near = (v: number | null | undefined) => typeof v === 'number' && Math.abs(v - top) < 0.5;
   const term = u?.period === 'year' || !row || near(row.price_monthly_billed) || !near(row.price_annual_billed)
     ? ''

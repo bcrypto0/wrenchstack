@@ -6242,18 +6242,22 @@
       "pricing": {
         "starting_at_usd": 129,
         "tiers": [
-          "Standard Subscription (Cloud or Desktop)",
-          "Desktop licenses bought outright (with annual support)"
+          "Standard Subscription (Cloud or Desktop)"
         ],
         "tier_prices_usd": [
-          129,
-          null
+          129
         ],
-        "pricing_note": "Smart Service's pricing page lists a Standard Subscription at the same rate for Smart Service Cloud and Smart Service Desktop: \"Pricing starts at $129 per user, per month, with a five-user minimum\", so five users at that rate come to $645 a month before discounts; the calculator says \"Per-user rates are rounded for display; totals use the team price.\" The page says \"The per-user rate comes down as your team grows\" and that you save 15% with annual billing or 30% on a 3-year contract; its text gives the discounts only as percentages, with no discounted per-user figure. The subscription \"Includes franchise, multi-division & multi-location\". Desktop licensing can also be bought outright with annual support, priced in the quote. The page's calculator is labelled an estimate that covers the software subscription only and excludes taxes, onboarding, data conversion and any other charges; the written proposal includes software, onboarding and data conversion, and the page says \"Your written proposal is the number that counts.\" SmartFlow Advanced Workflow Automation (AWA) and Dynamic Systems Design (DSD) are scoped and quoted separately. The page offers a free demo and does not mention a free trial. Smart Service is designed for use with QuickBooks Pro, Premier, Enterprise and Online only, so budget the quote plus your QuickBooks subscription. Verified against smartservice.com/pricing 2026-10-29.",
-        "verified_date": "2026-10-29",
+        "pricing_note": "Smart Service's pricing page gives the same prices for Smart Service Cloud and Smart Service Desktop, with a 5-user minimum. For five users: $129 per user a month on month-to-month billing ($645 a month), $109.65 billed annually ($6,579 a year, about $548 a month) or $90.30 on a 3-year contract ($16,254 over 36 months, about $452 a month). The per-user price falls as users are added, and the page asks businesses with more than 50 users to call for volume rates. These figures cover the software subscription only and the page says they are not a quote or an offer: one-time onboarding and data conversion are quoted separately, and custom development is scoped and quoted separately. The page offers a free demo and does not mention a free trial. Smart Service is designed for use with QuickBooks, so budget the quote plus your QuickBooks subscription. Verified against smartservice.com/pricing 2026-12-27.",
+        "verified_date": "2026-12-27",
         "pricing_model": "per_user",
         "seat_minimum": 5,
-        "starting_rate_only": true
+        "starting_rate_only": true,
+        "tier_billing": [
+          {
+            "annual": 109.65,
+            "monthly": 129
+          }
+        ]
       },
       "key_features": [
         "scheduling",
@@ -6271,7 +6275,7 @@
       ],
       "best_for": "HVAC, plumbing, electrical, pest control and other service shops that run on QuickBooks and have at least five users to license",
       "best_team_size": "5+",
-      "weaknesses": "Designed for use with QuickBooks only, so not for businesses on other accounting systems; only a starting rate is published ($129 per user a month with a five-user minimum, so $645 a month for five users at that rate before discounts), and the full price, onboarding and data conversion come in a written quote; the Cloud mobile app is native on iPhone and iPad only, with Android technicians using a mobile browser",
+      "weaknesses": "Designed for use with QuickBooks only, so not for businesses on other accounting systems; the published price covers software only ($129 per user a month with a five-user minimum, so $645 a month for five users month to month), and onboarding and data conversion come in a written quote; the Cloud mobile app is native on iPhone and iPad only, with Android technicians using a mobile browser",
       "founded": 1992,
       "headquartered": "Dublin, Ohio, USA",
       "vertical_fit": {
@@ -6292,7 +6296,7 @@
         "fire_protection": 7,
         "pressure_washing": 7
       },
-      "long_description": "Smart Service is field service software from My Service Depot LLC, which gives its address as 495 Metro Place South, Dublin, Ohio, in its privacy policy. The about page says Skip Stringfield launched My Service Depot in 1992 and that Smart Service Enterprise, a QuickBooks add-on, followed in 2001, the iFleet mobile app in 2010 and Smart Service Cloud in 2019. The home page describes it as field service software for HVAC, plumbing, electrical, pest control and other service trades, and its industries page lists more than 40 trade pages.\n\nIt is built around QuickBooks: the site says it is designed for use with QuickBooks Pro, Premier, Enterprise and Online only. Smart Service Cloud syncs invoices, customers, items and payments with QuickBooks Online automatically and moves the same records to and from QuickBooks Desktop through import and export. Smart Service Desktop's page says it syncs scheduling, dispatching and invoicing with QuickBooks Desktop and Online in real time. Features named on the site include scheduling and dispatch, route optimization that groups jobs by proximity, service agreement management with recurring work orders and billing, and mobile apps: the Smart Service Cloud Mobile App (native on iPhone and iPad; Android through a mobile browser) and iFleet for Desktop (iOS and Android, works offline). Its integrations page lists QuickBooks, Twilio for two-way text messaging, ChatGPT for the AI Writing Assistant and AI Knowledge Center, and Claude for The Oracle and Wingman, the assistant in Mission Control, connected to your own Anthropic account, with custom-development integrations for Sage and SAP.\n\nIts pricing page lists a Standard Subscription for Cloud or Desktop at $129 per user a month with a five-user minimum ($645 a month for five users at that rate), a per-user rate that comes down as the team grows, and savings of 15% on annual billing or 30% on a 3-year contract. Desktop licenses can also be bought outright with annual support. The written proposal covers software, onboarding and data conversion; the page offers a free demo and does not mention a free trial.\n\nThe trade-off: Smart Service only makes sense if QuickBooks is your accounting system and you will license at least five users. Shops on other accounting software should look at tools that do not depend on QuickBooks.",
+      "long_description": "Smart Service is field service software from My Service Depot LLC, which gives its address as 495 Metro Place South, Dublin, Ohio, in its privacy policy. The about page says Skip Stringfield launched My Service Depot in 1992 and that Smart Service Enterprise, a QuickBooks add-on, followed in 2001, the iFleet mobile app in 2010 and Smart Service Cloud in 2019. The home page describes it as field service software for HVAC, plumbing, electrical, pest control and other service trades, and its industries page lists more than 40 trade pages.\n\nIt is built around QuickBooks: the site says it is designed for use with QuickBooks Pro, Premier, Enterprise and Online only. Smart Service Cloud syncs invoices, customers, items and payments with QuickBooks Online automatically and moves the same records to and from QuickBooks Desktop through import and export. Smart Service Desktop's page says it syncs scheduling, dispatching and invoicing with QuickBooks Desktop and Online in real time. Features named on the site include scheduling and dispatch, route optimization that groups jobs by proximity, service agreement management with recurring work orders and billing, and mobile apps: the Smart Service Cloud Mobile App (native on iPhone and iPad; Android through a mobile browser) and iFleet for Desktop (iOS and Android, works offline). Its integrations page lists QuickBooks, Twilio for two-way text messaging, ChatGPT for the AI Writing Assistant and AI Knowledge Center, and Claude for The Oracle and Wingman, the assistant in Mission Control, connected to your own Anthropic account, with custom-development integrations for Sage and SAP.\n\nIts pricing page lists a subscription for Cloud or Desktop at $129 per user a month with a five-user minimum ($645 a month for five users), with no long-term commitment. For five users the price is $109.65 per user billed annually or $90.30 on a 3-year contract, and it comes down as the team grows. The written quote covers software, onboarding and data conversion; the page offers a free demo and does not mention a free trial.\n\nThe trade-off: Smart Service only makes sense if QuickBooks is your accounting system and you will license at least five users. Shops on other accounting software should look at tools that do not depend on QuickBooks.",
       "pros_detail": [
         {
           "title": "Built around QuickBooks",
@@ -6322,7 +6326,7 @@
         },
         {
           "title": "Five-user minimum and a quote for the full price",
-          "explanation": "Only a starting rate is published: $129 per user a month with a five-user minimum, so $645 a month for five users at that rate, before annual or 3-year discounts. The page's calculator excludes taxes, onboarding and data conversion, which come in the written proposal; add your QuickBooks subscription to the total."
+          "explanation": "The page prices the software only: $129 per user a month with a five-user minimum, so $645 a month for five users month to month, or $109.65 per user billed annually or $90.30 on a 3-year contract. Onboarding and data conversion are quoted separately; add your QuickBooks subscription to the total."
         },
         {
           "title": "Cloud mobile app is native on Apple devices only",
@@ -6345,7 +6349,7 @@
         },
         {
           "q": "What does Smart Service cost?",
-          "a": "Its pricing page says pricing starts at $129 per user a month with a five-user minimum, the same rate for Cloud and Desktop, so $645 a month for five users at that rate. The per-user rate comes down as the team grows, and annual billing saves 15% and a 3-year contract 30%. Desktop licenses can also be bought outright with annual support. The written proposal covers software, onboarding and data conversion; add the cost of your QuickBooks subscription."
+          "a": "Its pricing page says it costs $129 per user a month on month-to-month billing with a five-user minimum, the same for Cloud and Desktop, so $645 a month for five users. For five users it is $109.65 per user billed annually or $90.30 on a 3-year contract, and the per-user price comes down as the team grows. The written quote covers software, onboarding and data conversion; add the cost of your QuickBooks subscription."
         },
         {
           "q": "What's Smart Service best for?",
@@ -8470,10 +8474,16 @@
         "tier_prices_usd": [
           159
         ],
-        "pricing_note": "Base price including 1 internal user: $159 a month on the annual plan (billed annually at $1,908) or $199 billed monthly; the page says an annual subscription saves 20%. Additional internal users per month, priced by band: $16 each for users 2-10, $12 for 11-20, $8 for 21-30 and $4 for 31+ on annual billing ($20, $15, $10 and $5 on monthly billing); price breaks apply only to the users in each band. Unlimited customer and vendor portal users are free. Every feature included; no setup fees; free implementation, training and support. No free trial; monthly subscriptions carry a 30-day money-back guarantee. The pricing page says 'No contract'. JobTread's terms (effective August 1, 2024) say a subscription renews automatically after its initial term, which the order form sets; the number of users cannot be reduced during a term, cancellation is by email to support, cancelling during a term brings no refund, and fees paid are non-refundable unless the terms say otherwise; the terms do not mention the money-back guarantee. Monthly prices and user bands verified against jobtread.com/pricing 2026-10-22. Read in a browser the same day: the annual base ($159 a month, billed annually at $1,908) and the price calculator's totals at 2, 10, 11 and 20 users, which match the annual and monthly per-user rates above for users 2 to 20. Terms verified against jobtread.com/terms 2026-10-22.",
-        "verified_date": "2026-10-22",
+        "pricing_note": "Base price including 1 internal user: $159 a month on the annual plan (billed annually at $1,908) or $199 billed monthly; the page says an annual subscription saves 20%. Additional internal users per month, priced by band: $16 each for users 2-10, $12 for 11-20, $8 for 21-30 and $4 for 31+ on annual billing ($20, $15, $10 and $5 on monthly billing); price breaks apply only to the users in each band. Unlimited customer and vendor portal users are free. Every feature included; no setup fees; free implementation, training and support. No free trial; monthly subscriptions carry a 30-day money-back guarantee. The pricing page says 'No contract'. JobTread's terms (effective August 1, 2024) say a subscription renews automatically after its initial term, which the order form sets; the number of users cannot be reduced during a term, cancellation is by email to support, cancelling during a term brings no refund, and fees paid are non-refundable unless the terms say otherwise; the terms do not mention the money-back guarantee. Base prices and user bands on both billing terms verified against jobtread.com/pricing 2026-12-27. Terms verified against jobtread.com/terms 2026-10-22.",
+        "verified_date": "2026-12-27",
         "free_trial_days": 0,
-        "pricing_model": "flat_plus_seat"
+        "pricing_model": "flat_plus_seat",
+        "tier_billing": [
+          {
+            "annual": 159,
+            "monthly": 199
+          }
+        ]
       },
       "key_features": [
         "job_costing",
@@ -9788,10 +9798,24 @@
           35.22,
           44.02
         ],
-        "pricing_note": "Prices in GBP excluding VAT: Business £28 a month (single user only), Professional £32 and Premium £40 per user per month billed monthly, or £280, £320 and £400 per user charged once a year (two months free). Rolling subscription, no contract, cancel anytime. The USD fields hold the annual price per month (£23.33, £26.67 and £33.33 by division) at 1.3207 USD per GBP (ECB reference rate via frankfurter.dev, 2026-10-08): $30.82, $35.22 and $44.02; billed monthly that is $36.98, $42.26 and $52.83. These USD figures are approximate conversions. 14-day free trial, no card required. Premium includes Here Is My Work Premium (normally £100 a year). Add-ons: PN Receptionist £29 (speech) or £39 (speech and text) a month. Verified against powerednow.com/pricing 2026-10-08.",
-        "verified_date": "2026-10-08",
+        "pricing_note": "Prices in GBP excluding VAT: Business £28 a month (single user only), Professional £32 and Premium £40 per user per month billed monthly, or £280, £320 and £400 a year billed yearly (two months free). No contract. The USD fields hold the annual price per month (£23.33, £26.67 and £33.33 by division) at 1.3207 USD per GBP (ECB reference rate via frankfurter.dev, 2026-10-08): $30.82, $35.22 and $44.02; billed monthly that is $36.98, $42.26 and $52.83. These USD figures are approximate conversions. 14-day free trial, no card required. Here Is My Work Premium is an add-on from £199 a year. Add-ons: PN Receptionist £29 (speech) or £39 (speech and text) a month. GBP prices verified against powerednow.com/pricing 2026-12-27.",
+        "verified_date": "2026-12-27",
         "pricing_model": "per_user",
-        "free_trial_days": 14
+        "free_trial_days": 14,
+        "tier_billing": [
+          {
+            "annual": 30.82,
+            "monthly": 36.98
+          },
+          {
+            "annual": 35.22,
+            "monthly": 42.26
+          },
+          {
+            "annual": 44.02,
+            "monthly": 52.83
+          }
+        ]
       },
       "key_features": [
         "quotes",
@@ -9827,7 +9851,7 @@
         "flooring": 7,
         "fire_protection": 7
       },
-      "long_description": "Powered Now is job management software for UK trade businesses. The company, Powered Now Ltd, is registered in England and Wales (company number 07647786, incorporated in 2011). Powered Now says more than 4,000 UK trade businesses use it and that more than £2.2 billion has been invoiced through the app. It targets plumbers, electricians, gas and heating engineers, builders, landscapers, roofers, decorators and other trades.\n\nIt is built around UK rules. Every plan supports Making Tax Digital (Powered Now says it is HMRC-recognised), Professional and Premium can submit VAT returns, and it supports CIS and the domestic reverse charge for construction work. Core tools include quotes and estimates, invoices and part invoicing, online payments and payment links, a work diary, job sheets, projects, expense tracking, supplier invoices and purchase orders, plus compliant certificates and custom forms on Professional and above. Apps run on iPhone, iPad, Android, Mac and PC, and work offline.\n\nPricing is published in pounds, excluding VAT, on a rolling subscription with no contract. Business is £28 a month for a single user; Professional is £32 and Premium £40 per user per month. Annual billing gives two months free (£280, £320 and £400 a year). At 1.3207 USD per GBP (2026-10-08) that is about $36.98, $42.26 and $52.83 a month billed monthly, or $30.82, $35.22 and $44.02 a month on annual billing. There is a 14-day free trial with no card required. Add-ons include PN Receptionist (£29 a month for speech, £39 for speech and text) and Here Is My Work, a website tool with a free tier; its Premium version (£100 a year) is included in the Premium plan.\n\nIntegrations are Xero and QuickBooks for accounting (Professional and above) and SumUp for online card payments, plus what3words for job locations. Professional adds unlimited team members, staff location and time tracking, team chat and permissions, job routing, deposits, automatic quote and invoice chasing and recurring invoices. Premium adds a customer portal, drag-and-drop scheduling, appointment reminders, drawings and annotations, and AI tools for writing and receipt scanning. Support is by phone (Monday to Friday, 9am to 5:30pm), email and live chat.\n\nThe trade-off: Powered Now is built for UK tax and trade conventions, so it is a poor fit for US businesses. The single-user Business plan leaves out certificates, accounting integrations and VAT returns, so most VAT-registered trades will need Professional or Premium.",
+      "long_description": "Powered Now is job management software for UK trade businesses. The company, Powered Now Ltd, is registered in England and Wales (company number 07647786, incorporated in 2011). Powered Now says more than 4,000 UK trade businesses use it and that more than £2.2 billion has been invoiced through the app. It targets plumbers, electricians, gas and heating engineers, builders, landscapers, roofers, decorators and other trades.\n\nIt is built around UK rules. Every plan supports Making Tax Digital (Powered Now says it is HMRC-recognised), Professional and Premium can submit VAT returns, and it supports CIS and the domestic reverse charge for construction work. Core tools include quotes and estimates, invoices and part invoicing, online payments and payment links, a work diary, job sheets, projects, expense tracking, supplier invoices and purchase orders, plus compliant certificates and custom forms on Professional and above. Apps run on iPhone, iPad, Android, Mac and PC, and work offline.\n\nPricing is published in pounds, excluding VAT, on a rolling subscription with no contract. Business is £28 a month for a single user; Professional is £32 and Premium £40 per user per month. Annual billing gives two months free (£280, £320 and £400 a year). At 1.3207 USD per GBP (2026-10-08) that is about $36.98, $42.26 and $52.83 a month billed monthly, or $30.82, $35.22 and $44.02 a month on annual billing. There is a 14-day free trial with no card required. Add-ons include PN Receptionist (£29 a month for speech, £39 for speech and text) and Here Is My Work, a website tool; its Premium version costs from £199 a year.\n\nIntegrations are Xero and QuickBooks for accounting (Professional and above) and SumUp for online card payments, plus what3words for job locations. Professional adds unlimited team members, staff location and time tracking, team chat and permissions, job routing, deposits, automatic quote and invoice chasing and recurring invoices. Premium adds a customer portal, drag-and-drop scheduling, appointment reminders, drawings and annotations, and AI tools for writing and receipt scanning. Support is by phone (Monday to Friday, 9am to 5:30pm), email and live chat.\n\nThe trade-off: Powered Now is built for UK tax and trade conventions, so it is a poor fit for US businesses. The single-user Business plan leaves out certificates, accounting integrations and VAT returns, so most VAT-registered trades will need Professional or Premium.",
       "pros_detail": [
         {
           "title": "UK tax built in",
@@ -11283,10 +11307,24 @@
           339,
           509
         ],
-        "verified_date": "2026-09-10",
+        "verified_date": "2026-12-27",
         "free_trial_days": 14,
-        "pricing_note": "Foundation $169/mo billed annually ($2,030/yr; $199 month-to-month); free Go tier with 5 complimentary estimate credits; Pro $339/mo, Master $509/mo (annual billing).",
-        "pricing_model": "flat"
+        "pricing_note": "Prices are per company with unlimited users. Billed annually, with a 12-month commitment: Foundation $169 a month ($2,030 a year), Pro $339 ($4,070 a year) and Master $509 ($6,110 a year). Billed monthly: $199, $399 and $599. The free Go tier includes 5 complimentary credits. Blu AI tools by plan: Foundation can add the Estimate Generator for $99 a month; Pro includes it and can add the Takeoff Assistant for $99 or the Estimate Reviewer for $149 a month; Master includes all three. Prices exclude GST where it applies. 14-day free trial. Verified against buildxact.com/us/pricing 2026-12-27.",
+        "pricing_model": "flat",
+        "tier_billing": [
+          {
+            "annual": 169,
+            "monthly": 199
+          },
+          {
+            "annual": 339,
+            "monthly": 399
+          },
+          {
+            "annual": 509,
+            "monthly": 599
+          }
+        ]
       },
       "key_features": [
         "estimating",
@@ -11306,7 +11344,7 @@
       ],
       "best_for": "Residential custom home builders and remodelers wanting strong estimating with project management",
       "best_team_size": "1-15",
-      "weaknesses": "Smaller US user community than Buildertrend; Australian heritage with a growing US presence; AI add-ons cost extra",
+      "weaknesses": "Smaller US user community than Buildertrend; Australian heritage with a growing US presence; some AI tools are paid add-ons below the Master plan",
       "founded": 2011,
       "headquartered": "Melbourne, Australia",
       "vertical_fit": {
@@ -11316,7 +11354,7 @@
         "painting": 7,
         "flooring": 7
       },
-      "long_description": "Buildxact is estimating and project management software for residential builders and remodelers, founded in 2011 in Melbourne, Australia, with a North American base in Austin, Texas. It serves builders in Australia, New Zealand, North America and the UK.\n\nEstimating is the focus: digital takeoffs from plans, supplier price connections for current material costs, labor estimating, change orders and budgets tracked against actuals. AI \"Blu\" tools can generate estimates, assist with takeoffs and review estimates as paid add-ons.\n\nPricing is per company with unlimited users on every plan: a free Go tier with 5 estimate credits, Foundation at $169 a month billed annually ($199 monthly, with digital takeoffs and lead management), Pro at $339 ($399 monthly, adding the Blu Estimate Generator and job management) and Master at $509 ($599 monthly, adding user access controls and priority support). There is a 14-day free trial. Integrations include QuickBooks Online, Xero, MYOB and Deputy, plus supplier price connections.\n\nThe trade-off: Buildxact is smaller in the US than Buildertrend, and it is built for residential construction rather than commercial projects.",
+      "long_description": "Buildxact is estimating and project management software for residential builders and remodelers, founded in 2011 in Melbourne, Australia, with a North American base in Austin, Texas. It serves builders in Australia, New Zealand, North America and the UK.\n\nEstimating is the focus: digital takeoffs from plans, supplier price connections for current material costs, labor estimating, change orders and budgets tracked against actuals. AI \"Blu\" tools can generate estimates, assist with takeoffs and review estimates; which of them are included and which are paid add-ons depends on the plan.\n\nPricing is per company, with unlimited users on Foundation, Pro and Master: a free Go tier with 5 credits, Foundation at $169 a month billed annually ($199 monthly, with digital takeoffs and lead management), Pro at $339 ($399 monthly, adding the Blu Estimate Generator and job management) and Master at $509 ($599 monthly, adding the Blu Takeoff Assistant and Estimate Reviewer, user access controls and priority support). There is a 14-day free trial. Integrations include QuickBooks Online, Xero, MYOB and Deputy, plus supplier price connections.\n\nThe trade-off: Buildxact is smaller in the US than Buildertrend, and it is built for residential construction rather than commercial projects.",
       "pros_detail": [
         {
           "title": "Estimating depth for residential construction",
@@ -11345,8 +11383,8 @@
           "explanation": "Buildertrend has the longer US track record and larger community; Buildxact's roots and much of its base are in Australia and New Zealand."
         },
         {
-          "title": "AI features cost extra",
-          "explanation": "The Blu Estimate Generator, Takeoff Assistant and Estimate Reviewer are paid add-ons ($99-$149/month each), so price the plan plus the add-ons you want."
+          "title": "Some AI features cost extra",
+          "explanation": "Foundation can add the Blu Estimate Generator for $99 a month. Pro includes it and can add the Takeoff Assistant ($99 a month) and the Estimate Reviewer ($149 a month). Master includes all three, so price the plan plus the add-ons you want."
         },
         {
           "title": "Check US supplier coverage",
@@ -11365,7 +11403,7 @@
         },
         {
           "q": "What's the takeoff feature in Buildxact?",
-          "a": "Digital takeoffs from plans are included from the Foundation plan: upload PDF or image plans, measure and count items, and the quantities flow into the estimate. Blu AI add-ons (Takeoff Assistant, Estimate Generator, Estimate Reviewer) cost extra."
+          "a": "Digital takeoffs from plans are included from the Foundation plan: upload PDF or image plans, measure and count items, and the quantities flow into the estimate. The Blu Takeoff Assistant, an AI tool, is included in Master and is a paid add-on on Pro."
         },
         {
           "q": "Is Buildxact good for US-based builders?",
@@ -11377,7 +11415,7 @@
         },
         {
           "q": "What's the difference between Buildxact's plans?",
-          "a": "Go is free with 5 estimate credits. Foundation ($169/month billed annually, $199 monthly) adds lead management and digital takeoffs; Pro ($339, $399 monthly) adds the Blu Estimate Generator and job management; Master ($509, $599 monthly) adds user access controls and priority support. All plans include unlimited users, and AI add-ons cost extra."
+          "a": "Go is free with 5 credits. Foundation ($169/month billed annually, $199 monthly) adds lead management and digital takeoffs; Pro ($339, $399 monthly) adds the Blu Estimate Generator and job management; Master ($509, $599 monthly) adds the Blu Takeoff Assistant and Estimate Reviewer, user access controls and priority support. Foundation, Pro and Master include unlimited users."
         }
       ]
     },

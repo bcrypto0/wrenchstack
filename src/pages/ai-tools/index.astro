@@ -76,7 +76,7 @@ const itemListSchema = {
                     </div>
                   </div>
                   <div class="shrink-0 text-right text-xs">
-                    <p class="font-bold text-slate-900">{t.starting_price_usd === null ? 'No monthly price listed' : t.starting_price_usd === 0 ? 'Free tier' : `From $${t.starting_price_usd}/mo`}</p>
+                    <p class="font-bold text-slate-900">{t.starting_price_usd === null ? 'No monthly price listed' : t.starting_price_usd === 0 ? 'Free tier' : `From $${t.starting_price_usd}/mo${t.starting_price_terms ? `, ${t.starting_price_terms}` : ''}`}</p>
                     {t.free_trial_days > 0 && <p class="text-slate-500">{t.free_trial_days}-day trial</p>}
                   </div>
                 </div>
